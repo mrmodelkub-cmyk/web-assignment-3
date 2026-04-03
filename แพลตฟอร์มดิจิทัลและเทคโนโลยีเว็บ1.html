@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>แบบทดสอบปฏิบัติการ ชุดที่ 3 (New Look)</title>
+    
+    <style>
+        /* --- 1. การตกแต่งใหม่ (CSS Styling) --- */
+        :root {
+            /* โทนสีหลัก (Blue-Grey-White) */
+            --primary-color: #2c3e50; /* สีน้ำเงินเข้ม */
+            --secondary-color: #3498db; /* สีฟ้า */
+            --bg-color: #f4f7f6; /* สีพื้นหลังขาวนวล */
+            --text-color: #333333;
+            --card-bg: #ffffff;
+            --shadow: 0 4px 15px rgba(0,0,0,0.1);
+            --transition: all 0.3s ease; /* ใช้สำหรับ Animation */
+        }
+
+        /* สำหรับ Dark Mode (สลับสี) */
+        .dark-mode {
+            --bg-color: #1a1a2e;
+            --text-color: #eaeaea;
+            --card-bg: #16213e;
+            --primary-color: #0f3460;
+            --shadow: 0 4px 15px rgba(255,255,255,0.05);
+        }
+
+        /* Keyframes สำหรับ Animation ตอนโหลดหน้าจอ */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+            transition: var(--transition);
+        }
+
+        /* 1.1 Header การจัดเลย์เอาต์ใหม่ */
+        header {
+            background-color: var(--card-bg);
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between; /* แยกซ้าย-ขวา */
+            align-items: center;
+            border-bottom: 2px solid var(--secondary-color);
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 1.5rem;
+            color: var(--primary-color);
+        }
+
+        /* 1.2 Navigation การตกแต่งเมนู */
+        nav {
+            display: flex;
+            align-items: center;
+        }
+
+        nav a {
+            margin: 0 15px;
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        /* ✅ Animation 1: เมนูมีเส้นขีดล่างโผล่มาตอน Hover */
+        nav a:hover {
+            color: var(--secondary-color);
+            transform: scale(1.05);
+        }
+
+        /* ✅ Animation 2: ปุ่มเปลี่ยนธีมมีลูกเล่นตอน Hover */
+        .theme-btn {
+            padding: 10px 20px;
+            cursor: pointer;
+            background-color: var(--secondary-color);
+            color: white;
+            border: none;
+            border-radius: 20px;
+            transition: var(--transition);
+            margin-left: 20px;
+        }
+
+        .theme-btn:hover {
+            background-color: var(--primary-color);
+            transform: translateY(-3px); /* ลอยขึ้นนิดหน่อย */
+            box-shadow: 0 4px 10px rgba(52, 152, 219, 0.5);
+        }
+
+        /* 1.3 Main Container */
+        .main-container {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 0 20px;
+            text-align: center;
+        }
+
+        /* ✅ Animation 3: ทำให้ Section ค่อยๆ โผล่ขึ้นมาตอนโหลดหน้าเว็บ */
+        section {
+            background-color: var(--card-bg);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            margin-bottom: 40px;
+            transition: var(--transition);
+            animation: fadeInUp 0.8s ease-out; /* เรียกใช้ Animation */
+        }
+
+        section:hover {
+            box-shadow: 0 8px 30px rgba(0,0,0,0.15); /* ✅ Hover ลอยตัวขึ้น */
+            transform: translateY(-5px);
+        }
+
+        h2 {
+            border-bottom: 2px solid var(--secondary-color);
+            display: inline-block;
+            padding-bottom: 10px;
+            color: var(--primary-color);
+        }
+
+        /* 1.4 Image การตกแต่งรูป */
+        img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 12px;
+            margin: 20px 0;
+            border: 4px solid white;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        /* ✅ Animation 4: รูปใหญ่ขึ้นนิดหน่อยตอน Hover */
+        img:hover {
+            transform: scale(1.03);
+        }
+
+        /* 1.5 Calculator การตกแต่งฟอร์มคำนวณใหม่ */
+        .calculator {
+            background: rgba(52, 152, 219, 0.1);
+            padding: 30px;
+            border-radius: 12px;
+            display: inline-block;
+            margin-top: 20px;
+        }
+
+        input {
+            padding: 12px;
+            width: 100px;
+            margin: 5px;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            transition: var(--transition);
+        }
+
+        input:focus {
+            border-color: var(--secondary-color);
+            box-shadow: 0 0 10px rgba(52, 152, 219, 0.3);
+            outline: none;
+        }
+
+        .calc-btn {
+            padding: 12px 25px;
+            cursor: pointer;
+            background-color: #27ae60;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            transition: var(--transition);
+            font-size: 1rem;
+        }
+
+        /* ✅ Animation 5: ปุ่มคำนวณยุบลงนิดหน่อยตอนคลิก */
+        .calc-btn:hover {
+            background-color: #219150;
+            transform: translateY(-2px);
+        }
+
+        .calc-btn:active {
+            transform: translateY(1px); /* ยุบลง */
+        }
+
+        /* 1.6 Table การตกแต่งตารางใหม่ (Modern Table Look) */
+        table {
+            width: 90%;
+            margin: 20px auto;
+            border-collapse: separate;
+            border-spacing: 0;
+            border-radius: 10px;
+            overflow: hidden; /* ให้ขอบมนมีผล */
+            box-shadow: 0 0 10px rgba(0,0,0,0.05);
+            background-color: #fff; /* ตารางขาวเสมอในโหมด Light */
+            color: #333;
+        }
+
+        table th {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 15px;
+            text-align: center;
+        }
+
+        table td {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+            text-align: center;
+        }
+
+        /* ✅ Animation 6: แถวตารางเปลี่ยนสีตอน Hover */
+        table tr:last-child td { border-bottom: none; }
+        table tr:hover td { background-color: #f1f8ff; }
+
+        /* 1.7 Footer การตกแต่ง Footer */
+        footer {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 30px;
+            margin-top: 60px;
+            text-align: center;
+        }
+
+        footer p { margin: 5px 0; opacity: 0.8; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>NRRU Web Set 3</h1>
+        <nav>
+            <a href="#info">ข้อมูลเบื้องต้น</a>
+            <a href="#calc">ระบบคำนวณ</a>
+            <a href="#table">ตารางคะแนน</a>
+            <button class="theme-btn" onclick="changeTheme()">เปลี่ยนโหมดสี (Dark / Light)</button>
+        </nav>
+    </header>
+
+    <div class="main-container">
+
+        <section id="info">
+            <h2>ส่วนที่ 1: การสร้างหน้าเว็บเบื้องต้น</h2>
+            <p>ยินดีต้อนรับสู่เว็บไซต์ทดสอบปฏิบัติการ ชุดที่ 3 เว็บนี้สร้างขึ้นเพื่อทดสอบพื้นฐาน HTML, CSS และ JavaScript โดยเน้นการจัดเลย์เอาต์ที่ทันสมัยและเพิ่มการโต้ตอบด้วย Animation ครับ</p>
+            
+            <img src="https://picsum.photos/800/400" alt="Sample Modern Image">
+        </section>
+
+        <section id="calc">
+            <h2>ส่วนที่ 2: ระบบคำนวณอย่างง่าย</h2>
+            <div class="calculator">
+                <p>กรอกตัวเลขเพื่อหาผลรวม</p>
+                <input type="number" id="num1" placeholder="ค่าที่ 1">
+                <span> + </span>
+                <input type="number" id="num2" placeholder="ค่าที่ 2">
+                <br><br>
+                <button class="calc-btn" onclick="doSum()">คำนวณผลรวม</button>
+                <h3 id="result">ผลลัพธ์ = ??</h3>
+            </div>
+        </section>
+
+        <section id="table">
+            <h2>ส่วนที่ 3: ตารางข้อมูล (Table)</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ลำดับ</th>
+                        <th>รายการ</th>
+                        <th>คะแนน</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1</td>
+                        <td>โครงสร้างหน้าเว็บ (Semantic HTML)</td>
+                        <td>7</td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td>JavaScript Interaction + Bonus</td>
+                        <td>8</td>
+                    </tr>
+                    <tr>
+                        <td>3</td>
+                        <td>GitHub Pages Deployment</td>
+                        <td>5</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+    </div> <footer>
+        <p>วิชา: แพลตฟอร์มดิจิทัลและเทคโนโลยีเว็บ</p>
+    </footer>
+
+    <script>
+        // 1. ฟังก์ชันเปลี่ยนธีม (Theme Switcher)
+        function changeTheme() {
+            // สลับคลาส dark-mode ที่ตัว body
+            document.body.classList.toggle("dark-mode");
+        }
+
+        // 2. ฟังก์ชันคำนวณ (Calculation + Validation Bonus)
+        function doSum() {
+            // ดึงค่าจากช่องกรอก
+            let n1 = document.getElementById("num1").value;
+            let n2 = document.getElementById("num2").value;
+
+            // ตรวจสอบว่ากรอกข้อมูลหรือยัง (Validation - Bonus)
+            if (n1 === "" || n2 === "") {
+                alert("กรุณากรอกตัวเลขให้ครบก่อนนะครับ! (เพื่อเอาคะแนนโบนัส)");
+                return;
+            }
+
+            // แปลงเป็นตัวเลขแล้วบวกกัน
+            let sum = parseFloat(n1) + parseFloat(n2);
+
+            // แสดงผล
+            document.getElementById("result").innerHTML = "ผลรวม = " + sum;
+        }
+    </script>
+
+</body>
+</html>
